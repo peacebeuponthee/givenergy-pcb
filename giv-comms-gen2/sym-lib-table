@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "givlib")(type "KiCad")(uri "/Users/denistyutin/git-workspace/givenergy-pcb/givlib.kicad_sym")(options "")(descr ""))
+)
