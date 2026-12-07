@@ -10847,7 +10847,7 @@
 		)
 		(uuid "1cf3679e-67b5-41a1-9e36-8ec4e44d9662")
 	)
-	(label "SWCLK(?)"
+	(label "SWCLK"
 		(at 45.72 68.58 0)
 		(effects
 			(font
@@ -11177,7 +11177,7 @@
 		)
 		(uuid "9455da54-504f-446c-aadf-f63535866690")
 	)
-	(label "SWDIO(?)"
+	(label "SWDIO"
 		(at 78.74 68.58 180)
 		(effects
 			(font
