@@ -412,6 +412,10 @@
     [
       "38f61735-d394-40da-8572-01f3ceb6bd59",
       "Root"
+    ],
+    [
+      "6f1ab079-940a-4355-9304-ac94c0840f7e",
+      "LV_MOSFET"
     ]
   ],
   "text_variables": {}

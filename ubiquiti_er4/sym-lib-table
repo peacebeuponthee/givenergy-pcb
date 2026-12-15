@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "er4_lib")(type "KiCad")(uri "${KIPRJMOD}/er4_lib.kicad_sym")(options "")(descr ""))
+)
