@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ctrl_board")(type "KiCad")(uri "${KIPRJMOD}/../../ctrl_board.kicad_sym")(options "")(descr "CTRL board parts: TMS320F28069PZT, AT24C08B, ISO1050DW"))
+)

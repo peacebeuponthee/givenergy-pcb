@@ -1,0 +1,72 @@
+Ref,Qty,Part,Value,Package,Marking,Function,Side,Confidence,In skeleton
+U30,1,TMS320F28069PZT,TI C2000 Piccolo DSP,LQFP-100,TMS 320F28069PZT 980 G4A-15CC83W G4,Power-stage control and grid protection,main,high,yes
+U31,1,STM32F105RCT6,ST Cortex-M3 256 KB,LQFP-64,ARM STM32F105 RCT6 GQ23R 93 CHN GQ 116,Main ARM: Modbus/settings/scheduler; 4x UART 9600,main,high (SWD IDCODE 0x10016418),yes
+U32,1,AT24C08B,I2C EEPROM 1 KB,SOIC-8,ATMLH222 08B 1 2U4308A,Settings EEPROM (0x54-0x57; data stored inverted),main,high (dumped),yes
+U53,1,STM32F103C8T6,ST Cortex-M3 64 KB,LQFP-48,ST STM32F103C8T6 GQ25N 93 CHN,Isolated-side monitor MCU,isolated,high (SWD IDCODE 0x20036410),yes
+U47,1,ADuM3160BRWZ,Isolated USB full-speed,SOIC-16W,ADUM3160 BRWZ #2120+ 5344968.1,USB isolation (U31 USB to comms board; inferred),barrier,high (part),yes
+"U45, U46",2,ISO1050DW,Isolated CAN transceiver,SOIC-16W,TI 95AKNST ISO1050 G4,Isolated CAN ports; driver MCU not traced,barrier,high (part),yes
+"U34, U35, U36, U37, U38, U39, U40, U41, U42, U43, U44",11,6N137 (Everlight EL6N137),10 Mbit/s optocoupler,SMD-8 (gull-wing DIP-8),T EL 6N137 031,Logic isolation across the barrier; channel directions not traced,barrier,high (part),yes
+"U49, U50, U51",3,SN65176BDR,RS-485 transceiver 5 V,SOIC-8,TI 65176B 15M A5E0 G4,Three RS-485 ports (BMS / meter / comms; mapping open),isolated,high,yes
+"U5, U9, U12, U14",4,LM239D,Quad comparator,SOIC-14,TI 16P29SA03 LM239,Hardware protection comparators,main,high,yes
+"U1, U2, U3, U4, U6, U7, U8, U10, U11, U15, U27",11,TL074IDT (read as),Quad JFET op-amp,SOIC-14,ST D74I MZ87118,Analog front end for DSP ADC,main,medium (marking read as 074I),yes
+U52,1,TL074IDT (read as),Quad JFET op-amp,SOIC-14,ST D74I MZ87118,Isolated-side analog; function unknown,isolated,medium,yes
+U13,1,SN74HCT244,Octal buffer,SOIC-20W,TI 12CCGSK HCT244 G4,Buffer between DSP and CN1 (inferred),main,high,yes
+"U16, U23",2,SN74HCT240,Octal inverting buffer,SOIC-20W,TI 97CD51K HCT240 G4,PWM/enable buffers to CN1 (inferred),main,high,yes
+U17,1,MC14071BD,Quad 2-input OR,SOIC-14,ON 14071BG AK11K49,Fault OR-ing (inferred),main,high,yes
+U21,1,MC14081BD,Quad 2-input AND,SOIC-14,ON 14081BG AK15M29,Fault/enable gating (inferred),main,high,yes
+"U24, U25",2,74x245A (family not decoded),Octal bus transceiver,TSSOP-20,TI LJ245A 9CK G4 C88E,Probably 3.3 V / 5 V level shifting,main,medium,yes
+U19,1,unknown,Regulator/reference?,SOT-89,E43A 105JF (partly legible),Near L1 buck,main,low,no
+U22,1,unknown,Buck regulator (with L1 2.2 uH),SO-8 PowerPAD,not legible,Main low-voltage buck,main,low,no
+U26,1,unknown,Linear regulator?,SOT-223,not legible,Power,main,low,no
+U28,1,unknown,Linear regulator (silk G-O-I = 1117-style pinout),SOT-223,not legible,Power,main,low,no
+U29,1,unknown,small IC,SOT-23,not read,Near BUZ1 (driver or supervisor?),main,low,no
+U33,1,unknown,SOIC-8 IC next to L3 and TX1,SOIC-8,not legible,Isolated supply controller? ,main,low,no
+U48,1,unknown,DPAK device near U33,TO-252,not legible,Power,main,low,no
+U54,1,unknown,small regulator?,SOT-23/SOT-89,not read,Isolated-side power?,isolated,low,no
+U55,1,unknown,small 2-terminal part next to TX1,SMD,not read,,isolated,low,no
+U56,1,unknown (bottom side),Regulator?,SOT-223,not read,Bottom side,?,low,no
+U57,1,unknown (bottom side),small IC,SOT-23-5,not read,Bottom side,?,low,no
+"U18, U20",0,not located,,,,Refdes not seen on either side in the photos,,,no
+XL1,1,Crystal,8.000 MHz,HC-49S SMD,SJK 8.000,U31 HSE (inferred),main,high,yes
+XL2,1,Crystal,32.768 kHz (inferred),small SMD,EATJ (?),U31 LSE for RTC (inferred),main,medium,yes
+XL3,1,Crystal,frequency not read,HC-49S SMD,not legible,U30 X1/X2 (inferred),main,high (part),yes
+XL4,1,Crystal,8.000 MHz,HC-49S SMD,SJK 8.000,U53 HSE (inferred),isolated,high,yes
+C90,1,Supercapacitor,1 F 5.5 V,radial coin,silk 5.5V 1.0F (X drawn on it in the photo),U31 VBAT/RTC backup (inferred),main,medium,yes
+TX1,1,Flyback transformer,EE core 10-pin,THT,none,Isolated auxiliary supply,barrier,high (part),no
+L1,1,Power inductor,2.2 uH,SMD shielded,2R2,U22 buck inductor,main,high,no
+L2,1,Inductor,value not read,SMD (bottom),,Bottom side,?,low,no
+L3,1,Common-mode choke,toroid 4-pin,THT,,Supply input filter near U33,main,high (part),no
+L4,1,Inductor,value not read,SMD (bottom),,Bottom side,?,low,no
+BUZ1,1,Buzzer,,THT 12 mm,,Alarm buzzer,main,high (part),yes
+NTC1,1,NTC thermistor,,THT,,Board temperature (next to C90),main,medium,no
+NTC2,1,NTC thermistor,,THT (bottom silk),,,?,low,no
+"LED1, LED3, LED4",3,LED,,SMD 0805,,Status LEDs,mixed,high (part),no
+LED2,1,Bicolour LED R/G,,THT 3-pin,,Footprint appears empty in the photo (front panel via light pipe?),main,medium,no
+"ZD1, ZD2, ZD3",3,Zener,,SOD-123/SMA,,,mixed,medium,no
+"RA1, RA2, RA3",3,Resistor array,10k x4,0603x4,103,Pull-ups near U53,isolated,high,no
+CN1,1,Box header 2x25 latched,50-pin,THT 2.54,,To power board (inferred),main,high (part),yes
+CN2,1,Box header 2x13 latched,26-pin,THT 2.54,26P,To power board / sensing (inferred),main,high (part),yes
+CN4,1,Wire-to-board,11-pin,THT,,Next to U31; function unknown,main,high (part),yes
+CN5,1,Wire-to-board,2-pin,THT,,Function unknown,main,high (part),yes
+CN6,1,Shrouded header 2x4,8-pin,THT 2.54,,Next to U31; candidate SWD plug,main,high (part),yes
+CN7,1,Shrouded header 2x4,8-pin,THT 2.54,,Next to U30; candidate DSP JTAG,main,high (part),yes
+CN8,1,Shrouded header 2x5,10-pin,THT 2.54,,Next to U53; candidate SWD,isolated,high (part),yes
+"CN9, CN10",2,Wire-to-board,2-pin,THT,,Function unknown,isolated,high (part),yes
+CN11,1,Box header 2x8 latched,16-pin,THT 2.54,,Right edge; likely comms board / external ports,isolated,high (part),yes
+CN12,1,Wire-to-board,8-pin,THT,,Top right; likely external RS-485/CAN,isolated,high (part),yes
+CN?,1,Wire-to-board,2-pin,THT,,Top edge next to U28; refdes not visible,main,medium,no
+?,1,Black rectangular part,,,,Top-left corner next to SC5; not identified,main,low,no
+SC1-SC6,6,Mounting hole,,,,,,high,no
+"C17, C18, C24, C27, C87, C105, C111",7,Aluminium electrolytic,220 uF 25 V,SMD can,H1 VEJ 220 25V,Bulk decoupling,mixed,medium (refs read from photo),no
+"C16, C23, C57, C84, C96 (+ 1 near U28)",6,Aluminium electrolytic,100 uF 25 V,SMD can,1H 100 25J,Bulk decoupling,mixed,medium,no
+"C32, C33, C115",3,Aluminium electrolytic,10 uF 100 V,SMD can,C1 10 100J,Supply input,mixed,medium,no
+"C3, C4, C13, C20, C26, C31, C41, C42, C43, C45, C76, C86, C88, C89, C93, C94, C99, C100, C110 (approx.)",19,Aluminium electrolytic,10 uF 16 V,SMD can,1D 10 16H,Local decoupling,mixed,medium,no
+"R526, R527, R534, R535",4,Resistor,20.0 R,2010/2512 (bottom),20R0,Isolated supply area,isolated,high (value),no
+"R491, R492, R498, R504",4,Resistor,1.00 R,2010/2512 (bottom),1R00,Current sense / supply,?,high (value),no
+"R510, R511",2,Resistor,10.0 R,1206 (bottom),10R0,,?,high (value),no
+"R529, R530, R531, R252, R253",5,Resistor,100 R,1206,1000,R252/R253 next to RS-485 U49-U51,mixed,high (value),no
+R497,1,Resistor,120 R,1206 (bottom),1200,Bus termination?,?,high (value),no
+R1-R541,~540,Resistors (rest),values not read,0603 mostly,EIA-96 codes,,,,no
+C1-C325,~325,Capacitors (rest),values not read,0603/0805/1206,,,,,no
+D1-D96,~96,Diodes,not read,SOD-123 / SOT-23 / SMA,,,,,no
+Q1-Q36,~36,Transistors,not read,SOT-23 / SOT-223,,,,,no
