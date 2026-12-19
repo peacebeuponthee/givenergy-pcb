@@ -1,0 +1,143 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "58e5bd1e-ef3d-4d0c-bb57-17106574e378")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 69.596 46.99)
+		(size 76.2 51.308)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1c5c93bd-9fda-48a6-ab90-bb73694ed366")
+		(property "Sheetname" "DSP"
+			(at 99.822 76.2 0)
+			(effects
+				(font
+					(size 5.08 5.08)
+					(thickness 1.016)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "dsp.kicad_sch"
+			(at 69.596 98.8826 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "giv-ctrl-gen2"
+				(path "/58e5bd1e-ef3d-4d0c-bb57-17106574e378"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 151.13 46.99)
+		(size 75.946 51.054)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "c60f66fb-6a45-4474-91ff-1b0e89ab35d7")
+		(property "Sheetname" "MAIN MCU"
+			(at 168.148 76.2 0)
+			(effects
+				(font
+					(size 5.08 5.08)
+					(thickness 1.016)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "main_mcu.kicad_sch"
+			(at 151.13 98.6286 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "giv-ctrl-gen2"
+				(path "/58e5bd1e-ef3d-4d0c-bb57-17106574e378"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 95.25 105.41)
+		(size 131.826 25.146)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ce827689-880f-4097-894b-3f47ccd2635e")
+		(property "Sheetname" "MONITOR MCU"
+			(at 133.096 120.65 0)
+			(effects
+				(font
+					(size 5.08 5.08)
+					(thickness 1.016)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "monitor_mcu.kicad_sch"
+			(at 95.25 131.1406 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "giv-ctrl-gen2"
+				(path "/58e5bd1e-ef3d-4d0c-bb57-17106574e378"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
