@@ -10,16 +10,14 @@ Next to it:
 
 | File | What |
 |---|---|
-| `BOM.csv` | Every part group seen: ref, marking, identified part, function, side of the isolation barrier, confidence, and whether it is in the skeleton |
-| `skeleton/` | Generated reference project: every identified IC and connector placed, plus the 41 known nets (below). Sheets `arm`, `dsp`, `afe`, `isolation`, `isoside` |
-| `../ctrl_board.kicad_sym` | Symbols the skeleton uses: TMS320F28069PZT, AT24C08B-SSH, ISO1050DW (SOIC-16W) |
-| `gen/gen_sch.py`, `gen/gen_ctrl_sym.py` | Generators for `skeleton/` and `ctrl_board.kicad_sym` |
+| `BOM.csv` | Every part group seen: ref, marking, identified part, function, side of the isolation barrier, confidence |
+| `block_diagram.svg` | All ICs, connectors and the two power supplies, placed roughly as on the PCB, with colour-coded interfaces (solid = confirmed, dashed = inferred) |
+| `../ctrl_board.kicad_sym` | Symbols: TMS320F28069PZT, AT24C08B-SSH, ISO1050DW (SOIC-16W) |
+| `gen/gen_block_diagram.py`, `gen/gen_ctrl_sym.py` | Generators for the block diagram and the symbol library |
 
-`gen_sch.py` overwrites `skeleton/` on every run; it never touches the hand-drawn files.
-
-## What the skeleton does and does not claim
-**An unconnected pin means "not traced", not "no connection".** The board appears to be 4-layer: around the
-dense areas few traces are visible on either outer layer. Photo tracing stops at the vias, so only these nets are drawn:
+## Known connections
+Only these are established, from firmware RE or strong inference. The board appears to be 4-layer, so photo
+tracing stops at the vias; everything else needs a continuity check.
 
 | Net(s) | Pins | Source |
 |---|---|---|
@@ -33,10 +31,6 @@ dense areas few traces are visible on either outer layer. Photo tracing stops at
 | SWD / JTAG / reset / BOOT0 labels | U31, U53, U30 | fixed by silicon; which header carries them is not traced |
 | +3.3V, GND, +1.8V_DSP | U30, U31, U32 supply pins | inferred (U30 and U31 share a domain) |
 | +3.3V_ISO, GND_ISO | U53 supply pins (VBAT tied to VDD) | inferred from Part 5e (U53 sits across the barrier) |
-
-ERC (kicad-cli 10.0.8): the 41 named nets above land on the intended pins (netlist checked). The remaining
-violations are expected: untraced pins, single-ended labels such as the UART pins, and power pins on
-placed-only parts. Opening the project needs the stock KiCad libraries plus `ctrl_board` (in `sym-lib-table`).
 
 ## Board-level observations
 - **The isolation barrier** is the vertical row U34-U47 (11 optos, 2 ISO1050, ADuM3160). Left: U30/U31 and the

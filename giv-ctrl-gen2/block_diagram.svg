@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2130" height="1830" viewBox="0 0 2130 1830" font-family="Helvetica, Arial, sans-serif">
+<rect width="2130" height="1830" fill="#ffffff"/>
+<defs>
+<marker id="e_uart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fd1"/></marker>
+<marker id="s_uart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1f5fd1"/></marker>
+<marker id="e_i2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a9e3f"/></marker>
+<marker id="s_i2c" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1a9e3f"/></marker>
+<marker id="e_usb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b2cbf"/></marker>
+<marker id="s_usb" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7b2cbf"/></marker>
+<marker id="e_rs485" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+<marker id="s_rs485" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e07b00"/></marker>
+<marker id="e_can" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62828"/></marker>
+<marker id="s_can" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d62828"/></marker>
+<marker id="e_pwm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2187a"/></marker>
+<marker id="s_pwm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#c2187a"/></marker>
+<marker id="e_sense" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a5a2b"/></marker>
+<marker id="s_sense" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a5a2b"/></marker>
+<marker id="e_fault" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b00020"/></marker>
+<marker id="s_fault" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b00020"/></marker>
+<marker id="e_debug" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+<marker id="s_debug" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#555555"/></marker>
+<marker id="e_power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker>
+<marker id="s_power" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#222222"/></marker>
+<marker id="e_iso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#008b8b"/></marker>
+<marker id="s_iso" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#008b8b"/></marker>
+<marker id="e_misc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+<marker id="s_misc" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#888888"/></marker>
+</defs>
+<rect x="10" y="160" width="1460" height="1640" rx="14" fill="#f7fbff" stroke="#1d3b6e" stroke-width="4"/>
+<text x="30" y="1786" font-size="14" fill="#1d3b6e">CTRL V1.0(D) G00A.14S.B019, top (component) side. Positions approximate, from the photo.</text>
+<rect x="85" y="330" width="490" height="1340" rx="18" fill="#f3f7ec" stroke="#8a5a2b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="95" y="1660" font-size="14" fill="#8a5a2b" font-weight="bold">Analog front end + protection logic</text>
+<rect x="1172" y="168" width="292" height="1410" rx="18" fill="#eefafa" stroke="#008b8b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="1318" y="1568" font-size="14" fill="#008b8b" font-weight="bold" text-anchor="middle">Isolated side</text>
+<line x1="1110" y1="165" x2="1110" y2="1600" stroke="#d62828" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="1110" y="1622" font-size="13" fill="#d62828" text-anchor="middle" font-weight="bold">isolation barrier</text>
+<path d="M 82.0,572.8 L 250.0,573.0 L 250.0,353.0 L 400.0,353.0" fill="none" stroke="#222222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_power)"/>
+<path d="M 690.0,395.0 L 732.0,395.0 L 732.5,625.0" fill="none" stroke="#222222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_power)"/>
+<path d="M 1450.6,1625.0 L 1462.0,1225.0 L 1415.0,1225.0" fill="none" stroke="#222222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_power)"/>
+<path d="M 749.5,775.0 L 749.0,1000.0 L 726.0,1000.0 L 726.5,1260.0" fill="none" stroke="#1f5fd1" stroke-width="3" marker-start="url(#s_uart)" marker-end="url(#e_uart)"/>
+<path d="M 860.0,632.5 L 926.0,632.0 L 926.0,607.0" fill="none" stroke="#1a9e3f" stroke-width="3" marker-start="url(#s_i2c)" marker-end="url(#e_i2c)"/>
+<path d="M 792.0,625.0 L 792.0,500.0 L 1000.0,500.0 L 1000.0,211.0 L 1052.0,211.0" fill="none" stroke="#7b2cbf" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_usb)" marker-end="url(#e_usb)"/>
+<path d="M 1168.0,211.0 L 1340.0,211.0 L 1340.0,465.0 L 1420.0,465.0 L 1420.0,480.0" fill="none" stroke="#7b2cbf" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_usb)" marker-end="url(#e_usb)"/>
+<path d="M 800.5,775.0 L 800.0,802.0 L 1047.0,802.0 L 1047.0,727.0 L 1060.0,727.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1160.0,539.0 L 1175.0,539.0 L 1175.0,523.0 L 1190.0,523.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1160.0,633.0 L 1175.0,633.0 L 1175.0,613.0 L 1190.0,613.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1160.0,727.0 L 1175.0,727.0 L 1175.0,703.0 L 1190.0,703.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1286.0,523.0 L 1385.0,523.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1286.0,613.0 L 1385.0,613.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 1286.0,703.0 L 1385.0,703.0" fill="none" stroke="#e07b00" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_rs485)" marker-end="url(#e_rs485)"/>
+<path d="M 851.5,775.0 L 851.0,820.0 L 1030.0,820.0 L 1030.0,1129.0 L 1060.0,1103.0" fill="none" stroke="#008b8b" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_iso)" marker-end="url(#e_iso)"/>
+<path d="M 1160.0,1103.0 L 1268.0,1129.0 L 1268.0,1203.0 L 1275.0,1203.0" fill="none" stroke="#008b8b" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_iso)" marker-end="url(#e_iso)"/>
+<path d="M 812.0,1260.0 L 812.0,1135.0 L 1015.0,1135.0 L 1015.0,432.0 L 1052.0,432.2" fill="none" stroke="#d62828" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_can)" marker-end="url(#e_can)"/>
+<path d="M 1168.0,425.0 L 1350.0,425.0 L 1350.0,395.0 L 1385.0,395.0" fill="none" stroke="#d62828" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_can)" marker-end="url(#e_can)"/>
+<path d="M 1168.0,318.0 L 1320.0,318.0 L 1320.0,307.0 L 1385.0,307.5" fill="none" stroke="#d62828" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_can)" marker-end="url(#e_can)"/>
+<path d="M 1387.0,1170.0 L 1387.0,1140.0 L 1305.0,1140.0 L 1305.0,336.0 L 1168.0,336.0" fill="none" stroke="#d62828" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_can)" marker-end="url(#e_can)"/>
+<path d="M 660.0,1307.5 L 600.0,1307.0 L 600.0,1352.0 L 543.0,1352.0" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 425.0,1352.0 L 400.0,1352.0 L 400.0,1147.0 L 82.0,1147.0" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 660.0,1279.0 L 259.0,1279.0 L 259.0,1205.0" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 200.0,1242.0 L 190.0,1242.0 L 190.0,1101.0 L 82.0,1100.8" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 660.0,1265.7 L 410.0,1266.0 L 410.0,790.0 L 330.0,790.0 L 330.0,725.0" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 330.0,655.0 L 330.0,640.0 L 82.0,638.8" fill="none" stroke="#c2187a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_pwm)"/>
+<path d="M 82.0,883.0 L 118.0,883.0 L 118.0,1004.0 L 150.0,1004.0" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_sense)"/>
+<path d="M 193.0,1700.0 L 141.0,1598.0" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_sense)"/>
+<path d="M 187.0,1449.0 L 620.0,1449.0 L 620.0,1393.0 L 660.0,1393.0" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_sense)"/>
+<path d="M 666.0,1660.0 L 666.0,1550.0 L 707.0,1550.0 L 707.5,1450.0" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_sense)"/>
+<path d="M 242.0,1004.0 L 295.0,1004.0" fill="none" stroke="#b00020" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_fault)"/>
+<path d="M 440.0,1004.0 L 395.0,1004.0" fill="none" stroke="#b00020" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_fault)"/>
+<path d="M 345.0,1033.0 L 345.0,1160.0 L 580.0,1160.0 L 580.0,1565.0 L 485.0,1565.0 L 485.0,1590.0" fill="none" stroke="#b00020" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_fault)"/>
+<path d="M 555.0,1619.0 L 793.0,1619.0 L 793.0,1450.0" fill="none" stroke="#b00020" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_fault)"/>
+<path d="M 920.0,1252.0 L 890.0,1252.0 L 890.0,1288.0 L 850.0,1288.5" fill="none" stroke="#555555" stroke-width="3" marker-end="url(#e_debug)"/>
+<path d="M 890.0,732.0 L 860.0,715.0" fill="none" stroke="#555555" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_debug)"/>
+<path d="M 1259.0,1140.0 L 1275.0,1247.0" fill="none" stroke="#555555" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_debug)"/>
+<path d="M 873.8,408.0 L 874.0,470.0 L 834.0,470.0 L 834.5,625.0" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_misc)"/>
+<path d="M 795.0,440.0 L 795.3,255.0" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_misc)"/>
+<path d="M 674.0,608.0 L 682.0,608.0 L 682.0,632.0 L 690.0,632.5" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_misc)"/>
+<path d="M 674.0,563.0 L 698.0,563.0 L 698.5,625.0" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_misc)"/>
+<path d="M 690.0,685.0 L 560.0,685.0 L 560.0,837.0 L 540.0,836.8" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#s_misc)" marker-end="url(#e_misc)"/>
+<path d="M 540.0,864.8 L 590.0,859.0" fill="none" stroke="#888888" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#e_misc)"/>
+<rect x="20" y="520" width="62" height="660" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="51.0" y="834.0" font-size="13" text-anchor="middle" font-weight="bold">CN1</text>
+<text x="51.0" y="849.0" font-size="11" text-anchor="middle">50-pin</text>
+<text x="51.0" y="862.0" font-size="11" text-anchor="middle">to power</text>
+<text x="51.0" y="875.0" font-size="11" text-anchor="middle">board</text>
+<rect x="150" y="1700" width="430" height="66" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="365.0" y="1730.5" font-size="15" text-anchor="middle" font-weight="bold">CN2</text>
+<text x="365.0" y="1747.5" font-size="12" text-anchor="middle">26-pin box header (to power board)</text>
+<rect x="22" y="285" width="56" height="120" rx="5" fill="#e6e6e6" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="50.0" y="335.5" font-size="13" text-anchor="middle" font-weight="bold">?</text>
+<text x="50.0" y="350.5" font-size="11" text-anchor="middle">black</text>
+<text x="50.0" y="363.5" font-size="11" text-anchor="middle">part</text>
+<rect x="400" y="185" width="290" height="280" rx="5" fill="#ffe2c2" stroke="#333" stroke-width="1.5"/>
+<text x="545.0" y="294.5" font-size="15" text-anchor="middle" font-weight="bold">POWER (main)</text>
+<text x="545.0" y="311.5" font-size="12" text-anchor="middle">Switching + linear regs</text>
+<text x="545.0" y="325.5" font-size="12" text-anchor="middle">U22 buck + L1 2.2 uH</text>
+<text x="545.0" y="339.5" font-size="12" text-anchor="middle">U19, U26, U28 (SOT-89/223)</text>
+<text x="545.0" y="353.5" font-size="12" text-anchor="middle">220 uF bulk caps</text>
+<text x="545.0" y="367.5" font-size="12" text-anchor="middle">2-pin CN? (top edge)</text>
+<rect x="150" y="350" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="196.0" y="376.5" font-size="15" text-anchor="middle" font-weight="bold">U10</text>
+<text x="196.0" y="393.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="262" y="350" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="308.0" y="376.5" font-size="15" text-anchor="middle" font-weight="bold">U15</text>
+<text x="308.0" y="393.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="150" y="505" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="196.0" y="531.5" font-size="15" text-anchor="middle" font-weight="bold">U7</text>
+<text x="196.0" y="548.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="290" y="530" width="92" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="336.0" y="556.5" font-size="15" text-anchor="middle" font-weight="bold">U14</text>
+<text x="336.0" y="573.5" font-size="12" text-anchor="middle">LM239</text>
+<rect x="150" y="665" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="196.0" y="691.5" font-size="15" text-anchor="middle" font-weight="bold">U6</text>
+<text x="196.0" y="708.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="150" y="975" width="92" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="196.0" y="1001.5" font-size="15" text-anchor="middle" font-weight="bold">U5</text>
+<text x="196.0" y="1018.5" font-size="12" text-anchor="middle">LM239</text>
+<rect x="440" y="975" width="92" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="486.0" y="1001.5" font-size="15" text-anchor="middle" font-weight="bold">U12</text>
+<text x="486.0" y="1018.5" font-size="12" text-anchor="middle">LM239</text>
+<rect x="95" y="1180" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="1206.5" font-size="15" text-anchor="middle" font-weight="bold">U3</text>
+<text x="141.0" y="1223.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="95" y="1300" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="1326.5" font-size="15" text-anchor="middle" font-weight="bold">U2</text>
+<text x="141.0" y="1343.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="215" y="1350" width="92" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="261.0" y="1376.5" font-size="15" text-anchor="middle" font-weight="bold">U9</text>
+<text x="261.0" y="1393.5" font-size="12" text-anchor="middle">LM239</text>
+<rect x="95" y="1420" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="1446.5" font-size="15" text-anchor="middle" font-weight="bold">U1</text>
+<text x="141.0" y="1463.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="95" y="1540" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="1566.5" font-size="15" text-anchor="middle" font-weight="bold">U4</text>
+<text x="141.0" y="1583.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="205" y="1540" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="251.0" y="1566.5" font-size="15" text-anchor="middle" font-weight="bold">U8</text>
+<text x="251.0" y="1583.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="330" y="1580" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="376.0" y="1606.5" font-size="15" text-anchor="middle" font-weight="bold">U11</text>
+<text x="376.0" y="1623.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="620" y="1660" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="666.0" y="1686.5" font-size="15" text-anchor="middle" font-weight="bold">U27</text>
+<text x="666.0" y="1703.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="295" y="975" width="100" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="345.0" y="1001.5" font-size="15" text-anchor="middle" font-weight="bold">U17</text>
+<text x="345.0" y="1018.5" font-size="12" text-anchor="middle">MC14071B OR</text>
+<rect x="455" y="1590" width="100" height="58" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="505.0" y="1616.5" font-size="15" text-anchor="middle" font-weight="bold">U21</text>
+<text x="505.0" y="1633.5" font-size="12" text-anchor="middle">MC14081B AND</text>
+<rect x="270" y="655" width="120" height="70" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="330.0" y="687.5" font-size="15" text-anchor="middle" font-weight="bold">U13</text>
+<text x="330.0" y="704.5" font-size="12" text-anchor="middle">74HCT244</text>
+<rect x="200" y="1205" width="118" height="74" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="259.0" y="1239.5" font-size="15" text-anchor="middle" font-weight="bold">U23</text>
+<text x="259.0" y="1256.5" font-size="12" text-anchor="middle">74HCT240</text>
+<rect x="425" y="1315" width="118" height="74" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="484.0" y="1349.5" font-size="15" text-anchor="middle" font-weight="bold">U16</text>
+<text x="484.0" y="1366.5" font-size="12" text-anchor="middle">74HCT240</text>
+<rect x="280" y="860" width="100" height="56" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="330.0" y="885.5" font-size="15" text-anchor="middle" font-weight="bold">U25</text>
+<text x="330.0" y="902.5" font-size="12" text-anchor="middle">x245A</text>
+<rect x="440" y="820" width="100" height="56" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="490.0" y="845.5" font-size="15" text-anchor="middle" font-weight="bold">U24</text>
+<text x="490.0" y="862.5" font-size="12" text-anchor="middle">x245A</text>
+<rect x="715" y="175" width="110" height="80" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="770.0" y="212.5" font-size="15" text-anchor="middle" font-weight="bold">BUZ1</text>
+<text x="770.0" y="229.5" font-size="12" text-anchor="middle">buzzer</text>
+<circle cx="905" cy="330" r="78" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="905" y="322" font-size="15" text-anchor="middle" font-weight="bold">C90</text><text x="905" y="340" font-size="12" text-anchor="middle">1 F 5.5 V supercap</text>
+<rect x="770" y="440" width="50" height="34" rx="5" fill="#e6e6e6" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="795.0" y="454.0" font-size="13" text-anchor="middle" font-weight="bold">U29</text>
+<text x="795.0" y="469.0" font-size="11" text-anchor="middle">?</text>
+<rect x="612" y="590" width="62" height="36" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="643.0" y="605.0" font-size="13" text-anchor="middle" font-weight="bold">XL1</text>
+<text x="643.0" y="620.0" font-size="11" text-anchor="middle">8 MHz</text>
+<rect x="612" y="545" width="62" height="36" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="643.0" y="560.0" font-size="13" text-anchor="middle" font-weight="bold">XL2</text>
+<text x="643.0" y="575.0" font-size="11" text-anchor="middle">32 kHz</text>
+<rect x="880" y="545" width="92" height="62" rx="5" fill="#e3f1dc" stroke="#333" stroke-width="1.5"/>
+<text x="926.0" y="566.5" font-size="15" text-anchor="middle" font-weight="bold">U32</text>
+<text x="926.0" y="583.5" font-size="12" text-anchor="middle">AT24C08B</text>
+<text x="926.0" y="597.5" font-size="12" text-anchor="middle">EEPROM</text>
+<rect x="690" y="625" width="170" height="150" rx="5" fill="#fff3b0" stroke="#333" stroke-width="1.5"/>
+<text x="775.0" y="676.5" font-size="15" text-anchor="middle" font-weight="bold">U31</text>
+<text x="775.0" y="693.5" font-size="12" text-anchor="middle">STM32F105RCT6</text>
+<text x="775.0" y="707.5" font-size="12" text-anchor="middle">main ARM</text>
+<text x="775.0" y="721.5" font-size="12" text-anchor="middle">Modbus, settings,</text>
+<text x="775.0" y="735.5" font-size="12" text-anchor="middle">RTC scheduler</text>
+<rect x="890" y="645" width="64" height="145" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="922.0" y="708.0" font-size="13" text-anchor="middle" font-weight="bold">CN6</text>
+<text x="922.0" y="723.0" font-size="11" text-anchor="middle">2x4</text>
+<text x="922.0" y="736.0" font-size="11" text-anchor="middle">SWD?</text>
+<rect x="590" y="830" width="280" height="58" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="730.0" y="856.5" font-size="15" text-anchor="middle" font-weight="bold">CN4</text>
+<text x="730.0" y="873.5" font-size="12" text-anchor="middle">11-pin wire-to-board, function unknown</text>
+<rect x="890" y="840" width="64" height="64" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="922.0" y="869.0" font-size="13" text-anchor="middle" font-weight="bold">CN5</text>
+<text x="922.0" y="884.0" font-size="11" text-anchor="middle">2-pin</text>
+<rect x="920" y="1150" width="72" height="170" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="956.0" y="1219.0" font-size="13" text-anchor="middle" font-weight="bold">CN7</text>
+<text x="956.0" y="1234.0" font-size="11" text-anchor="middle">2x4</text>
+<text x="956.0" y="1247.0" font-size="11" text-anchor="middle">JTAG</text>
+<text x="956.0" y="1260.0" font-size="11" text-anchor="middle">(traced)</text>
+<rect x="660" y="1260" width="190" height="190" rx="5" fill="#fff3b0" stroke="#333" stroke-width="1.5"/>
+<text x="755.0" y="1331.5" font-size="15" text-anchor="middle" font-weight="bold">U30</text>
+<text x="755.0" y="1348.5" font-size="12" text-anchor="middle">TMS320F28069PZT</text>
+<text x="755.0" y="1362.5" font-size="12" text-anchor="middle">C2000 DSP</text>
+<text x="755.0" y="1376.5" font-size="12" text-anchor="middle">PWM, grid protection,</text>
+<text x="755.0" y="1390.5" font-size="12" text-anchor="middle">ADC sensing</text>
+<rect x="905" y="1370" width="70" height="80" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="940.0" y="1400.5" font-size="13" text-anchor="middle" font-weight="bold">XL3</text>
+<text x="940.0" y="1415.5" font-size="11" text-anchor="middle">crystal</text>
+<text x="940.0" y="1428.5" font-size="11" text-anchor="middle">(freq ?)</text>
+<rect x="1052" y="175" width="116" height="72" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="201.5" font-size="15" text-anchor="middle" font-weight="bold">U47</text>
+<text x="1110.0" y="218.5" font-size="12" text-anchor="middle">ADuM3160</text>
+<text x="1110.0" y="232.5" font-size="12" text-anchor="middle">USB isolator</text>
+<rect x="1052" y="282" width="116" height="72" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="308.5" font-size="15" text-anchor="middle" font-weight="bold">U46</text>
+<text x="1110.0" y="325.5" font-size="12" text-anchor="middle">ISO1050</text>
+<text x="1110.0" y="339.5" font-size="12" text-anchor="middle">isol. CAN</text>
+<rect x="1052" y="389" width="116" height="72" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="415.5" font-size="15" text-anchor="middle" font-weight="bold">U45</text>
+<text x="1110.0" y="432.5" font-size="12" text-anchor="middle">ISO1050</text>
+<text x="1110.0" y="446.5" font-size="12" text-anchor="middle">isol. CAN</text>
+<rect x="1060" y="500" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="536.5" font-size="15" text-anchor="middle" font-weight="bold">U44</text>
+<text x="1110.0" y="553.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="594" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="630.5" font-size="15" text-anchor="middle" font-weight="bold">U43</text>
+<text x="1110.0" y="647.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="688" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="724.5" font-size="15" text-anchor="middle" font-weight="bold">U42</text>
+<text x="1110.0" y="741.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="782" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="818.5" font-size="15" text-anchor="middle" font-weight="bold">U41</text>
+<text x="1110.0" y="835.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="876" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="912.5" font-size="15" text-anchor="middle" font-weight="bold">U40</text>
+<text x="1110.0" y="929.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="970" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1006.5" font-size="15" text-anchor="middle" font-weight="bold">U39</text>
+<text x="1110.0" y="1023.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="1064" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1100.5" font-size="15" text-anchor="middle" font-weight="bold">U38</text>
+<text x="1110.0" y="1117.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="1158" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1194.5" font-size="15" text-anchor="middle" font-weight="bold">U37</text>
+<text x="1110.0" y="1211.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="1252" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1288.5" font-size="15" text-anchor="middle" font-weight="bold">U36</text>
+<text x="1110.0" y="1305.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="1346" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1382.5" font-size="15" text-anchor="middle" font-weight="bold">U35</text>
+<text x="1110.0" y="1399.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1060" y="1440" width="100" height="78" rx="5" fill="#ffd6d6" stroke="#333" stroke-width="1.5"/>
+<text x="1110.0" y="1476.5" font-size="15" text-anchor="middle" font-weight="bold">U34</text>
+<text x="1110.0" y="1493.5" font-size="12" text-anchor="middle">6N137</text>
+<rect x="1385" y="195" width="70" height="250" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="1420.0" y="304.0" font-size="13" text-anchor="middle" font-weight="bold">CN12</text>
+<text x="1420.0" y="319.0" font-size="11" text-anchor="middle">8-pin</text>
+<text x="1420.0" y="332.0" font-size="11" text-anchor="middle">ext.</text>
+<text x="1420.0" y="345.0" font-size="11" text-anchor="middle">ports?</text>
+<rect x="1190" y="495" width="96" height="56" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="1238.0" y="513.5" font-size="15" text-anchor="middle" font-weight="bold">U49</text>
+<text x="1238.0" y="530.5" font-size="12" text-anchor="middle">SN65176B</text>
+<text x="1238.0" y="544.5" font-size="12" text-anchor="middle">RS-485</text>
+<rect x="1190" y="585" width="96" height="56" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="1238.0" y="603.5" font-size="15" text-anchor="middle" font-weight="bold">U50</text>
+<text x="1238.0" y="620.5" font-size="12" text-anchor="middle">SN65176B</text>
+<text x="1238.0" y="634.5" font-size="12" text-anchor="middle">RS-485</text>
+<rect x="1190" y="675" width="96" height="56" rx="5" fill="#d6e8ff" stroke="#333" stroke-width="1.5"/>
+<text x="1238.0" y="693.5" font-size="15" text-anchor="middle" font-weight="bold">U51</text>
+<text x="1238.0" y="710.5" font-size="12" text-anchor="middle">SN65176B</text>
+<text x="1238.0" y="724.5" font-size="12" text-anchor="middle">RS-485</text>
+<rect x="1385" y="480" width="70" height="350" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="1420.0" y="626.0" font-size="13" text-anchor="middle" font-weight="bold">CN11</text>
+<text x="1420.0" y="641.0" font-size="11" text-anchor="middle">16-pin</text>
+<text x="1420.0" y="654.0" font-size="11" text-anchor="middle">box</text>
+<text x="1420.0" y="667.0" font-size="11" text-anchor="middle">header</text>
+<text x="1420.0" y="680.0" font-size="11" text-anchor="middle">comms</text>
+<text x="1420.0" y="693.0" font-size="11" text-anchor="middle">board?</text>
+<rect x="1200" y="915" width="92" height="58" rx="5" fill="#eef2e6" stroke="#333" stroke-width="1.5"/>
+<text x="1246.0" y="941.5" font-size="15" text-anchor="middle" font-weight="bold">U52</text>
+<text x="1246.0" y="958.5" font-size="12" text-anchor="middle">TL074</text>
+<rect x="1385" y="860" width="70" height="64" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="1420.0" y="889.0" font-size="13" text-anchor="middle" font-weight="bold">CN10</text>
+<text x="1420.0" y="904.0" font-size="11" text-anchor="middle">2-pin</text>
+<rect x="1395" y="950" width="54" height="44" rx="5" fill="#e6e6e6" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1422.0" y="969.0" font-size="13" text-anchor="middle" font-weight="bold">U54</text>
+<text x="1422.0" y="984.0" font-size="11" text-anchor="middle">reg?</text>
+<rect x="1385" y="1050" width="70" height="64" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="1420.0" y="1079.0" font-size="13" text-anchor="middle" font-weight="bold">CN9</text>
+<text x="1420.0" y="1094.0" font-size="11" text-anchor="middle">2-pin</text>
+<rect x="1195" y="1020" width="64" height="150" rx="5" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="1227.0" y="1085.5" font-size="13" text-anchor="middle" font-weight="bold">CN8</text>
+<text x="1227.0" y="1100.5" font-size="11" text-anchor="middle">2x5</text>
+<text x="1227.0" y="1113.5" font-size="11" text-anchor="middle">SWD?</text>
+<rect x="1275" y="1170" width="140" height="110" rx="5" fill="#fff3b0" stroke="#333" stroke-width="1.5"/>
+<text x="1345.0" y="1208.5" font-size="15" text-anchor="middle" font-weight="bold">U53</text>
+<text x="1345.0" y="1225.5" font-size="12" text-anchor="middle">STM32F103C8T6</text>
+<text x="1345.0" y="1239.5" font-size="12" text-anchor="middle">isolated</text>
+<text x="1345.0" y="1253.5" font-size="12" text-anchor="middle">monitor</text>
+<rect x="1275" y="1330" width="140" height="40" rx="5" fill="#f2f2f2" stroke="#333" stroke-width="1.5"/>
+<text x="1345.0" y="1347.5" font-size="15" text-anchor="middle" font-weight="bold">XL4</text>
+<text x="1345.0" y="1364.5" font-size="12" text-anchor="middle">8 MHz</text>
+<rect x="990" y="1625" width="470" height="140" rx="5" fill="#ffe2c2" stroke="#333" stroke-width="1.5"/>
+<text x="1225.0" y="1685.5" font-size="15" text-anchor="middle" font-weight="bold">POWER (isolated flyback)</text>
+<text x="1225.0" y="1702.5" font-size="12" text-anchor="middle">U33 controller?, L3 CM choke, U48, TX1 flyback,</text>
+<text x="1225.0" y="1716.5" font-size="12" text-anchor="middle">U55: isolated auxiliary supply</text>
+<rect x="211.0" y="443.0" width="78.0" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="250.0" y="455.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">supply in?</text>
+<rect x="620.3" y="509.5" width="114.0" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="677.3" y="521.5" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">3.3 / 5 V rails</text>
+<rect x="1352.9" y="1413.0" width="106.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1406.3" y="1425.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">isolated rails</text>
+<rect x="662.1" y="1144.0" width="128.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="726.3" y="1156.0" font-size="12" fill="#1f5fd1" text-anchor="middle" font-weight="bold">UART4 (PC10/PC11)</text>
+<rect x="879.2" y="612.2" width="27.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="893.0" y="624.2" font-size="12" fill="#1a9e3f" text-anchor="middle" font-weight="bold">I2C</text>
+<rect x="957.4" y="428.0" width="85.2" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1000.0" y="440.0" font-size="12" fill="#7b2cbf" text-anchor="middle" font-weight="bold">USB PA11/12</text>
+<rect x="1205.0" y="191.0" width="114.0" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1262.0" y="203.0" font-size="12" fill="#7b2cbf" text-anchor="middle" font-weight="bold">to comms board?</text>
+<rect x="903.3" y="784.0" width="99.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="953.1" y="796.0" font-size="12" fill="#e07b00" text-anchor="middle" font-weight="bold">USART1-3 + DE</text>
+<rect x="1271.8" y="756.0" width="128.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1336.0" y="768.0" font-size="12" fill="#e07b00" text-anchor="middle" font-weight="bold">A/B to CN11/CN12?</text>
+<rect x="938.8" y="962.5" width="92.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="985.0" y="974.5" font-size="12" fill="#008b8b" text-anchor="middle" font-weight="bold">U31 &lt;-&gt; U53?</text>
+<rect x="878.8" y="982.4" width="128.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="943.0" y="994.4" font-size="12" fill="#d62828" text-anchor="middle" font-weight="bold">eCAN-A GPIO30/31?</text>
+<rect x="1185.8" y="298.0" width="56.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1214.0" y="310.0" font-size="12" fill="#d62828" text-anchor="middle" font-weight="bold">CANH/L?</text>
+<rect x="1255.2" y="878.8" width="99.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="1305.0" y="890.8" font-size="12" fill="#d62828" text-anchor="middle" font-weight="bold">or U53 bxCAN?</text>
+<rect x="640.6" y="1295.2" width="34.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="658.0" y="1307.2" font-size="12" fill="#c2187a" text-anchor="middle" font-weight="bold">ePWM</text>
+<rect x="429.7" y="1261.0" width="99.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="479.5" y="1273.0" font-size="12" fill="#c2187a" text-anchor="middle" font-weight="bold">PWM / enables</text>
+<rect x="345.8" y="1203.0" width="128.4" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="410.0" y="1215.0" font-size="12" fill="#c2187a" text-anchor="middle" font-weight="bold">gate/relay drive?</text>
+<rect x="82.6" y="923.5" width="70.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="118.0" y="935.5" font-size="12" fill="#8a5a2b" text-anchor="middle" font-weight="bold">sense V/I</text>
+<rect x="295.9" y="1431.0" width="85.2" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="338.5" y="1443.0" font-size="12" fill="#8a5a2b" text-anchor="middle" font-weight="bold">to ADCINA/B</text>
+<rect x="562.6" y="1508.0" width="34.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="580.0" y="1520.0" font-size="12" fill="#b00020" text-anchor="middle" font-weight="bold">trip</text>
+<rect x="684.0" y="1601.0" width="27.6" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="697.8" y="1613.0" font-size="12" fill="#b00020" text-anchor="middle" font-weight="bold">TZ?</text>
+<rect x="836.6" y="1276.2" width="34.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="854.0" y="1288.2" font-size="12" fill="#555555" text-anchor="middle" font-weight="bold">JTAG</text>
+<rect x="816.9" y="529.5" width="34.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="834.2" y="541.5" font-size="12" fill="#888888" text-anchor="middle" font-weight="bold">VBAT</text>
+<rect x="520.6" y="749.0" width="34.8" height="16" rx="3" fill="#ffffff" fill-opacity="0.92"/><text x="538.0" y="761.0" font-size="12" fill="#888888" text-anchor="middle" font-weight="bold">bus?</text>
+<text x="1500" y="40" font-size="24" font-weight="bold">GivEnergy Gen2 control board: block diagram</text>
+<text x="1500" y="66" font-size="14">CTRL V1.0(D) G00A.14S.B019, S/N QX21124901700006 (G233)</text>
+<text x="1500" y="110" font-size="16" font-weight="bold">Interfaces</text>
+<line x1="1500" y1="131" x2="1550" y2="131" stroke="#1f5fd1" stroke-width="4"/><text x="1560" y="135" font-size="14">UART (ARM &lt;-&gt; DSP, UART4 9600)</text>
+<line x1="1500" y1="157" x2="1550" y2="157" stroke="#1a9e3f" stroke-width="4"/><text x="1560" y="161" font-size="14">I2C (EEPROM)</text>
+<line x1="1500" y1="183" x2="1550" y2="183" stroke="#7b2cbf" stroke-width="4"/><text x="1560" y="187" font-size="14">USB full speed</text>
+<line x1="1500" y1="209" x2="1550" y2="209" stroke="#e07b00" stroke-width="4"/><text x="1560" y="213" font-size="14">RS-485 (USART1-3 via optos)</text>
+<line x1="1500" y1="235" x2="1550" y2="235" stroke="#008b8b" stroke-width="4"/><text x="1560" y="239" font-size="14">U31 &lt;-&gt; U53 serial link via optos</text>
+<line x1="1500" y1="261" x2="1550" y2="261" stroke="#d62828" stroke-width="4"/><text x="1560" y="265" font-size="14">CAN (isolated)</text>
+<line x1="1500" y1="287" x2="1550" y2="287" stroke="#c2187a" stroke-width="4"/><text x="1560" y="291" font-size="14">PWM / gate enables to power board</text>
+<line x1="1500" y1="313" x2="1550" y2="313" stroke="#8a5a2b" stroke-width="4"/><text x="1560" y="317" font-size="14">Analog sensing to DSP ADC</text>
+<line x1="1500" y1="339" x2="1550" y2="339" stroke="#b00020" stroke-width="4"/><text x="1560" y="343" font-size="14">Hardware fault / trip</text>
+<line x1="1500" y1="365" x2="1550" y2="365" stroke="#555555" stroke-width="4"/><text x="1560" y="369" font-size="14">SWD / JTAG</text>
+<line x1="1500" y1="391" x2="1550" y2="391" stroke="#222222" stroke-width="4"/><text x="1560" y="395" font-size="14">Power</text>
+<line x1="1500" y1="417" x2="1550" y2="417" stroke="#888888" stroke-width="4"/><text x="1560" y="421" font-size="14">Other (clock, RTC backup, buzzer)</text>
+<line x1="1500" y1="453" x2="1550" y2="453" stroke="#333" stroke-width="3"/><text x="1560" y="457" font-size="14">solid: confirmed (firmware RE / traced)</text>
+<line x1="1500" y1="477" x2="1550" y2="477" stroke="#333" stroke-width="3" stroke-dasharray="9 6"/><text x="1560" y="481" font-size="14">dashed: inferred from parts / placement</text>
+<text x="1560" y="505" font-size="14">"?" in a label: a guess, needs continuity</text>
+<text x="1500" y="545" font-size="16" font-weight="bold">Blocks</text>
+<rect x="1500" y="555" width="50" height="18" fill="#fff3b0" stroke="#333"/><text x="1560" y="569" font-size="14">MCU / DSP</text>
+<rect x="1500" y="581" width="50" height="18" fill="#ffd6d6" stroke="#333"/><text x="1560" y="595" font-size="14">Isolator (barrier)</text>
+<rect x="1500" y="607" width="50" height="18" fill="#d6e8ff" stroke="#333"/><text x="1560" y="621" font-size="14">Interface / buffer / transceiver</text>
+<rect x="1500" y="633" width="50" height="18" fill="#eef2e6" stroke="#333"/><text x="1560" y="647" font-size="14">Op-amp (TL074)</text>
+<rect x="1500" y="659" width="50" height="18" fill="#e3f1dc" stroke="#333"/><text x="1560" y="673" font-size="14">Comparator / logic / EEPROM</text>
+<rect x="1500" y="685" width="50" height="18" fill="#ffffff" stroke="#333"/><text x="1560" y="699" font-size="14">Connector</text>
+<rect x="1500" y="711" width="50" height="18" fill="#ffe2c2" stroke="#333"/><text x="1560" y="725" font-size="14">Power supply (grouped)</text>
+<rect x="1500" y="737" width="50" height="18" fill="#f2f2f2" stroke="#333"/><text x="1560" y="751" font-size="14">Crystal / passive / buzzer</text>
+<rect x="1500" y="763" width="50" height="18" fill="#e6e6e6" stroke="#333" stroke-dasharray="6 4"/><text x="1560" y="777" font-size="14">Unidentified</text>
+<text x="1500" y="817" font-weight="bold" font-size="16">Notes</text>
+<text x="1500" y="838" font-size="13">- U30 &lt;-&gt; U31 UART4: Gen3 fw 318 sends settings to the DSP</text>
+<text x="1500" y="859" font-size="13">  on UART4 (PC10/PC11); assumed the same on this board.</text>
+<text x="1500" y="880" font-size="13">- Which USART1-3 goes to which RS-485 port, and which</text>
+<text x="1500" y="901" font-size="13">  port is BMS / meter, is still open.</text>
+<text x="1500" y="922" font-size="13">- U31 fw has no CAN driver: the ISO1050s are driven by</text>
+<text x="1500" y="943" font-size="13">  the DSP (eCAN-A) or U53, or unused.</text>
+<text x="1500" y="964" font-size="13">- Not shown: passives, LEDs, U56/U57 (bottom side);</text>
+<text x="1500" y="985" font-size="13">  U18/U20 not found.</text>
+<text x="1500" y="1006" font-size="13">- Board looks 4-layer: links are not photo-traced.</text>
+</svg>
