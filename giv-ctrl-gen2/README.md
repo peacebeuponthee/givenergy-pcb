@@ -33,6 +33,9 @@ tracing stops at the vias; everything else needs a continuity check.
 | +3.3V_ISO, GND_ISO | U53 supply pins (VBAT tied to VDD) | inferred from Part 5e (U53 sits across the barrier) |
 
 ## Board-level observations
+- **Connectors (user, 2026-12-19):** CN1 → main power board (PV, battery, grid, EPS: power switches, big caps,
+  relays, current sensors). CN2 → battery power board (high/low-side switch drives). CN11 ← comms board, all RJ45
+  signals (5 ports, incl. meter and battery RS-485). CN12 ← comms board, USB (4 wires) + 3.3 V + GND + comms-MCU lines.
 - **The isolation barrier** is the vertical row U34-U47 (11 optos, 2 ISO1050, ADuM3160). Left: U30/U31 and the
   analog front end. Right: U53, three RS-485 transceivers U49-U51, CN8-CN12, TX1's isolated supply.
 - **Three RS-485 ports and two isolated CAN ports.** U31 has no CAN driver in firmware 922 or 318, so the
@@ -45,5 +48,5 @@ tracing stops at the vias; everything else needs a continuity check.
 1. Each SN65176B (U49-U51) R/D/DE pins → which 6N137 → which U31 USART. This settles the open UART-to-port mapping.
 2. CN6 / CN8 pinouts → the SWD for U31 and U53. (CN7 = DSP JTAG is now drawn in the hand-drawn DSP sheet.)
 3. U45/U46 TXD/RXD → U30 GPIO30/31 or U53 PA11/PA12.
-4. U47 downstream side → which connector goes to the comms board (CN11 is the likely one).
+4. CN12 pins: which ones are USB, 3.3 V, GND, and where the comms-MCU lines go (U53?).
 5. XL3 frequency (read the can, or probe X2 with the board powered).

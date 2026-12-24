@@ -3,7 +3,7 @@ U30,1,TMS320F28069PZT,TI C2000 Piccolo DSP,LQFP-100,TMS 320F28069PZT 980 G4A-15C
 U31,1,STM32F105RCT6,ST Cortex-M3 256 KB,LQFP-64,ARM STM32F105 RCT6 GQ23R 93 CHN GQ 116,Main ARM: Modbus/settings/scheduler; 4x UART 9600,main,high (SWD IDCODE 0x10016418)
 U32,1,AT24C08B,I2C EEPROM 1 KB,SOIC-8,ATMLH222 08B 1 2U4308A,Settings EEPROM (0x54-0x57; data stored inverted),main,high (dumped)
 U53,1,STM32F103C8T6,ST Cortex-M3 64 KB,LQFP-48,ST STM32F103C8T6 GQ25N 93 CHN,Isolated-side monitor MCU,isolated,high (SWD IDCODE 0x20036410)
-U47,1,ADuM3160BRWZ,Isolated USB full-speed,SOIC-16W,ADUM3160 BRWZ #2120+ 5344968.1,USB isolation (U31 USB to comms board; inferred),barrier,high (part)
+U47,1,ADuM3160BRWZ,Isolated USB full-speed,SOIC-16W,ADUM3160 BRWZ #2120+ 5344968.1,USB isolation between U31 and the comms board (CN12),barrier,high (part); downstream to CN12 per user
 "U45, U46",2,ISO1050DW,Isolated CAN transceiver,SOIC-16W,TI 95AKNST ISO1050 G4,Isolated CAN ports; driver MCU not traced,barrier,high (part)
 "U34, U35, U36, U37, U38, U39, U40, U41, U42, U43, U44",11,6N137 (Everlight EL6N137),10 Mbit/s optocoupler,SMD-8 (gull-wing DIP-8),T EL 6N137 031,Logic isolation across the barrier; channel directions not traced,barrier,high (part)
 "U49, U50, U51",3,SN65176BDR,RS-485 transceiver 5 V,SOIC-8,TI 65176B 15M A5E0 G4,Three RS-485 ports (BMS / meter / comms; mapping open),isolated,high
@@ -44,16 +44,16 @@ NTC2,1,NTC thermistor,,THT (bottom silk),,,?,low
 LED2,1,Bicolour LED R/G,,THT 3-pin,,Footprint appears empty in the photo (front panel via light pipe?),main,medium
 "ZD1, ZD2, ZD3",3,Zener,,SOD-123/SMA,,,mixed,medium
 "RA1, RA2, RA3",3,Resistor array,10k x4,0603x4,103,Pull-ups near U53,isolated,high
-CN1,1,Box header 2x25 latched,50-pin,THT 2.54,,To power board (inferred),main,high (part)
-CN2,1,Box header 2x13 latched,26-pin,THT 2.54,26P,To power board / sensing (inferred),main,high (part)
+CN1,1,Box header 2x25 latched,50-pin,THT 2.54,,"Main power board: PV, battery, grid, EPS power stage, relays, current sensors",main,high (user)
+CN2,1,Box header 2x13 latched,26-pin,THT 2.54,26P,"Battery power board: high/low-side switch drives (DC/DC), battery sensing",main,high (user)
 CN4,1,Wire-to-board,11-pin,THT,,Next to U31; function unknown,main,high (part)
 CN5,1,Wire-to-board,2-pin,THT,,Function unknown,main,high (part)
 CN6,1,Shrouded header 2x4,8-pin,THT 2.54,,Next to U31; candidate SWD plug,main,high (part)
 CN7,1,Shrouded header 2x4,8-pin,THT 2.54,,Next to U30; candidate DSP JTAG,main,high (part)
 CN8,1,Shrouded header 2x5,10-pin,THT 2.54,,Next to U53; candidate SWD,isolated,high (part)
 "CN9, CN10",2,Wire-to-board,2-pin,THT,,Function unknown,isolated,high (part)
-CN11,1,Box header 2x8 latched,16-pin,THT 2.54,,Right edge; likely comms board / external ports,isolated,high (part)
-CN12,1,Wire-to-board,8-pin,THT,,Top right; likely external RS-485/CAN,isolated,high (part)
+CN11,1,Box header 2x8 latched,16-pin,THT 2.54,,From comms board: all RJ45 signals (5 ports incl. meter and battery RS-485),isolated,high (user)
+CN12,1,Wire-to-board,8-pin,THT,,"From comms board: USB (4 wires), 3.3 V, GND, comms-MCU signals",isolated,high (user)
 CN?,1,Wire-to-board,2-pin,THT,,Top edge next to U28; refdes not visible,main,medium
 ?,1,Black rectangular part,,,,Top-left corner next to SC5; not identified,main,low
 SC1-SC6,6,Mounting hole,,,,,,high

@@ -17,8 +17,8 @@ COL = {'uart': '#1f5fd1', 'i2c': '#1a9e3f', 'usb': '#7b2cbf', 'rs485': '#e07b00'
        'pwm': '#c2187a', 'sense': '#8a5a2b', 'fault': '#b00020', 'debug': '#555555', 'power': '#222222',
        'iso': '#008b8b', 'misc': '#888888'}
 LEGEND = [('uart', 'UART (ARM <-> DSP, UART4 9600)'), ('i2c', 'I2C (EEPROM)'), ('usb', 'USB full speed'),
-          ('rs485', 'RS-485 (USART1-3 via optos)'), ('iso', 'U31 <-> U53 serial link via optos'),
-          ('can', 'CAN (isolated)'), ('pwm', 'PWM / gate enables to power board'),
+          ('rs485', 'RS-485 (USART1-3 via optos)'), ('iso', 'U31 <-> U53 link, comms-MCU signals'),
+          ('can', 'CAN (isolated)'), ('pwm', 'PWM / gate + relay drive to power boards'),
           ('sense', 'Analog sensing to DSP ADC'), ('fault', 'Hardware fault / trip'),
           ('debug', 'SWD / JTAG'), ('power', 'Power'), ('misc', 'Other (clock, RTC backup, buzzer)')]
 
@@ -70,14 +70,14 @@ svg.append(f'<rect x="{BX}" y="{BY}" width="{BW}" height="{BH}" rx="14" fill="#f
 svg.append(f'<text x="{BX + 20}" y="{BY + BH - 14}" font-size="14" fill="#1d3b6e">CTRL V1.0(D) G00A.14S.B019, top (component) side. Positions approximate, from the photo.</text>')
 # analog front-end region
 svg.append('<rect x="85" y="330" width="490" height="1340" rx="18" fill="#f3f7ec" stroke="#8a5a2b" stroke-width="1.5" stroke-dasharray="4 4"/>')
-svg.append('<text x="95" y="1660" font-size="14" fill="#8a5a2b" font-weight="bold">Analog front end + protection logic</text>')
+svg.append('<text x="95" y="324" font-size="14" fill="#8a5a2b" font-weight="bold">Analog front end + protection logic</text>')
 # isolated side region
 svg.append('<rect x="1172" y="168" width="292" height="1410" rx="18" fill="#eefafa" stroke="#008b8b" stroke-width="1.5" stroke-dasharray="4 4"/>')
 svg.append('<text x="1318" y="1568" font-size="14" fill="#008b8b" font-weight="bold" text-anchor="middle">Isolated side</text>')
 
 # ------------------------------------------------------------------ blocks (x, y from the photo)
-block('CN1', 20, 520, 62, 660, 'conn', ['50-pin', 'to power', 'board'])
-block('CN2', 150, 1700, 430, 66, 'conn', ['26-pin box header (to power board)'])
+block('CN1', 18, 520, 66, 660, 'conn', ['50-pin', 'MAIN', 'power', 'board', '', 'PV, battery,', 'grid, EPS:', 'switches,', 'relays,', 'current', 'sensors'])
+block('CN2', 150, 1700, 430, 66, 'conn', ['26-pin to BATTERY power board', '(high/low-side switch drives, battery sensing)'])
 block('?', 22, 285, 56, 120, 'unk', ['black', 'part'], title='?')
 block('SMPS', 400, 185, 290, 280, 'power', ['Switching + linear regs', 'U22 buck + L1 2.2 uH', 'U19, U26, U28 (SOT-89/223)',
                                             '220 uF bulk caps', '2-pin CN? (top edge)'], title='POWER (main)')
@@ -122,11 +122,11 @@ for i in range(11):
 svg.append('<line x1="1110" y1="165" x2="1110" y2="1600" stroke="#d62828" stroke-width="2" stroke-dasharray="3 5"/>')
 svg.append('<text x="1110" y="1622" font-size="13" fill="#d62828" text-anchor="middle" font-weight="bold">isolation barrier</text>')
 # isolated side
-block('CN12', 1385, 195, 70, 250, 'conn', ['8-pin', 'ext.', 'ports?'])
+block('CN12', 1385, 195, 70, 250, 'conn', ['8-pin', 'comms', 'board', '', 'USB (4)', '3.3 V', 'GND', 'comms', 'MCU', 'signals'])
 block('U49', 1190, 495, 96, 56, 'if', ['SN65176B', 'RS-485'])
 block('U50', 1190, 585, 96, 56, 'if', ['SN65176B', 'RS-485'])
 block('U51', 1190, 675, 96, 56, 'if', ['SN65176B', 'RS-485'])
-block('CN11', 1385, 480, 70, 350, 'conn', ['16-pin', 'box', 'header', 'comms', 'board?'])
+block('CN11', 1385, 480, 70, 350, 'conn', ['16-pin', 'comms', 'board', '', 'all RJ45', 'signals', '(5 ports:', 'meter +', 'battery', 'RS-485,', '...)'])
 block('U52', 1200, 915, 92, 58, 'opamp', ['TL074'])
 block('CN10', 1385, 860, 70, 64, 'conn', ['2-pin'])
 block('U54', 1395, 950, 54, 44, 'unk', ['reg?'])
@@ -149,34 +149,36 @@ link(anchor('U31', 'r', 0.05), anchor('U32', 'b', 0.5), 'i2c', 'I2C', via=[(926,
 # USB
 link(anchor('U31', 't', 0.6), anchor('U47', 'l', 0.5), 'usb', '', dashed=True, via=[(792, 500), (1000, 500), (1000, 211)])
 tag(1000, 440, 'USB PA11/12', COL['usb'])
-link(anchor('U47', 'r', 0.5), anchor('CN11', 't', 0.5), 'usb', '', dashed=True, via=[(1340, 211), (1340, 465), (1420, 465)])
-tag(1262, 203, 'to comms board?', COL['usb'])
+link(anchor('U47', 'r', 0.5), (1385, 211), 'usb', 'USB to comms board')
 # RS-485 chain: U31 USART1-3 -> optos -> SN65176B -> connectors
 link(anchor('U31', 'b', 0.65), anchor('U42', 'l', 0.5), 'rs485', 'USART1-3 + DE', dashed=True, via=[(800, 802), (1047, 802), (1047, 727)], lpos=0.62, loff=(0, -6))
 for r, o in [('U49', 'U44'), ('U50', 'U43'), ('U51', 'U42')]:
     link(anchor(o, 'r', 0.5), anchor(r, 'l', 0.5), 'rs485', '', dashed=True, via=[(1175, anchor(o, 'r')[1]), (1175, anchor(r, 'l')[1])])
 for r in ['U49', 'U50', 'U51']:
     link(anchor(r, 'r', 0.5), (1385, anchor(r, 'r')[1]), 'rs485', '', dashed=True)
-tag(1336, 768, 'A/B to CN11/CN12?', COL['rs485'])
+tag(1336, 760, 'A/B to RJ45 via CN11', COL['rs485'])
 # U31 <-> U53 via optos
 link(anchor('U31', 'b', 0.95), anchor('U38', 'l', 0.5), 'iso', 'U31 <-> U53?', dashed=True, via=[(851, 820), (1030, 820), (1030, 1129)], lpos=0.5, loff=(-45, 0))
 link(anchor('U38', 'r', 0.5), anchor('U53', 'l', 0.3), 'iso', '', dashed=True, via=[(1268, 1129), (1268, 1203)])
+link((1385, 430), anchor('U53', 't', 0.69), 'iso', 'comms-MCU signals?', dashed=True, via=[(1372, 430), (1372, 1170)], lpos=0.81, loff=(0, 0))
 # CAN
 link(anchor('U30', 't', 0.8), anchor('U45', 'l', 0.6), 'can', 'eCAN-A GPIO30/31?', dashed=True, via=[(812, 1135), (1015, 1135), (1015, 432)], lpos=0.2, loff=(-72, 0))
-link(anchor('U45', 'r', 0.5), anchor('CN12', 'l', 0.8), 'can', '', dashed=True, via=[(1350, 425), (1350, 395)])
-link(anchor('U46', 'r', 0.5), anchor('CN12', 'l', 0.45), 'can', 'CANH/L?', dashed=True, via=[(1320, 318), (1320, 307)], lpos=0.5, loff=(-30, -8))
+link(anchor('U45', 'r', 0.5), (1385, 805), 'can', '', dashed=True, via=[(1355, 425), (1355, 805)])
+link(anchor('U46', 'r', 0.5), (1385, 780), 'can', '', dashed=True, via=[(1325, 318), (1325, 780)])
+tag(1236, 310, 'CANH/L to RJ45?', COL['can'])
 link(anchor('U53', 't', 0.8), anchor('U46', 'r', 0.75), 'can', 'or U53 bxCAN?', dashed=True, via=[(1387, 1140), (1305, 1140), (1305, 336)], lpos=0.31, loff=(0, 0))
 # DSP PWM / gate enables -> buffers -> CN1
 link(anchor('U30', 'l', 0.25), anchor('U16', 'r', 0.5), 'pwm', 'ePWM', dashed=True, both=False, via=[(600, 1307), (600, 1352)], lpos=0.5, loff=(28, 0))
-link(anchor('U16', 'l', 0.5), anchor('CN1', 'r', 0.95), 'pwm', '', dashed=True, both=False, via=[(400, 1352), (400, 1147)])
-link(anchor('U30', 'l', 0.1), anchor('U23', 't', 0.5), 'pwm', 'PWM / enables', dashed=True, both=False, via=[(259, 1279)], lpos=0.45, loff=(0, -6))
-link(anchor('U23', 'l', 0.5), anchor('CN1', 'r', 0.88), 'pwm', '', dashed=True, both=False, via=[(190, 1242), (190, 1101)])
+link(anchor('U16', 'b', 0.1), (437, 1700), 'pwm', '', dashed=True, both=False)
+tag(437, 1678, 'switch drives', COL['pwm'])
+link(anchor('U30', 'l', 0.1), anchor('U23', 't', 0.5), 'pwm', 'battery DC/DC PWM', dashed=True, both=False, via=[(259, 1279)], lpos=0.45, loff=(0, -6))
+link(anchor('U23', 'l', 0.5), (196, 1700), 'pwm', '', dashed=True, both=False, via=[(196, 1242)])
 link(anchor('U30', 'l', 0.03), anchor('U13', 'b', 0.5), 'pwm', '', dashed=True, both=False, via=[(410, 1266), (410, 790), (330, 790)])
 tag(410, 1215, 'gate/relay drive?', COL['pwm'])
-link(anchor('U13', 't', 0.5), anchor('CN1', 'r', 0.18), 'pwm', '', dashed=True, both=False, via=[(330, 640)])
+link(anchor('U13', 't', 0.5), anchor('CN1', 'r', 0.18), 'pwm', 'inverter / relays?', dashed=True, both=False, via=[(330, 640)], lpos=0.5, loff=(0, -6))
 # analog sensing: CN1/CN2 -> AFE -> DSP ADC
-link(anchor('CN1', 'r', 0.55), anchor('U5', 'l', 0.5), 'sense', 'sense V/I', dashed=True, both=False, via=[(118, 883), (118, 1004)], lpos=0.5, loff=(0, -8))
-link(anchor('CN2', 't', 0.1), anchor('U4', 'b', 0.5), 'sense', '', dashed=True, both=False)
+link(anchor('CN1', 'r', 0.55), anchor('U5', 'l', 0.5), 'sense', 'V/I sense', dashed=True, both=False, via=[(118, 883), (118, 1004)], lpos=0.5, loff=(0, -8))
+link(anchor('CN2', 't', 0.1), anchor('U4', 'b', 0.5), 'sense', 'battery V/I?', dashed=True, both=False, lpos=0.5, loff=(-10, 0))
 link(anchor('U1', 'r', 0.5), anchor('U30', 'l', 0.7), 'sense', 'to ADCINA/B', dashed=True, both=False, via=[(620, 1449), (620, 1393)], lpos=0.35, loff=(0, -6))
 link(anchor('U27', 't', 0.5), anchor('U30', 'b', 0.25), 'sense', '', dashed=True, both=False, via=[(666, 1550), (707, 1550)])
 # fault: comparators -> OR/AND -> DSP trip zone
@@ -229,8 +231,10 @@ y += 14
 notes = ['Notes',
          '- U30 <-> U31 UART4: Gen3 fw 318 sends settings to the DSP',
          '  on UART4 (PC10/PC11); assumed the same on this board.',
-         '- Which USART1-3 goes to which RS-485 port, and which',
-         '  port is BMS / meter, is still open.',
+         '- CN11/CN12 go to the comms board (RJ45 signals; USB +',
+         '  3.3 V + comms-MCU lines). CN1 = main power board,',
+         '  CN2 = battery power board (user, 2026-12-19).',
+         '- Which USART1-3 drives which RS-485 port is still open.',
          '- U31 fw has no CAN driver: the ISO1050s are driven by',
          '  the DSP (eCAN-A) or U53, or unused.',
          '- Not shown: passives, LEDs, U56/U57 (bottom side);',
